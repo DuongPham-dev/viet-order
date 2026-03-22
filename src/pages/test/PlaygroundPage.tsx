@@ -4,7 +4,9 @@ import TableDetail from "@/components/table/TableDetail";
 import { TABLE_MOCKS } from "@/mocks/tableMocks";
 import { TABLE_DETAIL_MOCK } from "@/mocks/tableDetailMocks";
 import OrderCard from "@/components/order/OrderCard";
+import OrderColumn from "@/components/order/OrderColumn";
 import { ORDER_MOCKS } from "@/mocks/orderMocks";
+import { ORDER_COLUMN_MOCKS } from "@/mocks/orderColumnMocks";
 
 // Section wrapper
 function Section({
@@ -86,6 +88,35 @@ export default function PlaygroundPage() {
                 onConfirm={() => console.log("confirm", order.orderId)}
                 onReady={() => console.log("ready", order.orderId)}
               />
+            ))}
+          </div>
+        </Section>
+
+        {/* OrderColumn section */}
+        <Section title="OrderColumn">
+          <div className="flex gap-4 overflow-x-auto">
+            {ORDER_COLUMN_MOCKS.map((col) => (
+              <OrderColumn
+                key={col.title}
+                title={col.title}
+                count={col.count}
+                pipColor={col.pipColor}
+              >
+                {ORDER_MOCKS.filter((o) =>
+                  col.title === "Đơn mới"
+                    ? o.status === "pending"
+                    : col.title === "Đang pha chế"
+                      ? o.status === "preparing"
+                      : o.status === "done",
+                ).map((order) => (
+                  <OrderCard
+                    key={order.orderId}
+                    {...order}
+                    onConfirm={() => console.log("confirm", order.orderId)}
+                    onReady={() => console.log("ready", order.orderId)}
+                  />
+                ))}
+              </OrderColumn>
             ))}
           </div>
         </Section>
