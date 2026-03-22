@@ -34,7 +34,7 @@ export default function Card({
     <div
       className={`relative ${variantClasses[variant]} ${paddingClasses[padding]} ${
         clickable
-          ? "cursor-pointer transition border-[var(--color-primary)] hover:-translate-y-0.5 hover:shadow-md"
+          ? "cursor-pointer transition border-primary hover:-translate-y-0.5 hover:shadow-md"
           : ""
       } ${className}`}
       onClick={onClick}

@@ -1,4 +1,4 @@
-import React from "react";
+// Removed unused React import
 
 export interface ToggleProps {
   checked: boolean;
@@ -20,8 +20,8 @@ export default function Toggle({
       className={`inline-flex items-center gap-2 select-none ${disabled ? "opacity-40" : ""} ${className}`}
     >
       <span
-        className={`relative w-10 h-6 flex-shrink-0 rounded-full transition-colors duration-200 ${
-          checked ? "bg-[var(--color-primary)]" : "bg-[var(--color-border)]"
+        className={`relative w-10 h-6 shrink-0 rounded-full transition-colors duration-200 ${
+          checked ? "bg-primary" : "bg-border"
         }`}
       >
         <span
@@ -38,9 +38,7 @@ export default function Toggle({
           tabIndex={-1}
         />
       </span>
-      {label && (
-        <span className="text-[14px] text-[var(--color-ink)]">{label}</span>
-      )}
+      {label && <span className="text-[14px] text-ink">{label}</span>}
     </label>
   );
 }

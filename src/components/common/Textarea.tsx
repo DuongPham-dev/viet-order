@@ -1,4 +1,4 @@
-import React from "react";
+// Removed unused React import
 
 export interface TextareaProps {
   label?: string;
@@ -28,16 +28,14 @@ export default function Textarea({
   return (
     <div className={fullWidth ? "w-full" : ""}>
       {label && (
-        <label className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+        <label className="block text-[13px] font-semibold text-ink mb-1.5">
           {label}
         </label>
       )}
       <textarea
         className={`block w-full border-[1.5px] ${
-          error
-            ? "border-[var(--color-danger)]"
-            : "border-[var(--color-border)] focus:border-[var(--color-primary)]"
-        } rounded-[var(--radius-md)] px-3 py-2.5 text-[14px] bg-white placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-0 transition resize-none min-h-[40px] disabled:opacity-40 disabled:cursor-not-allowed ${className}`}
+          error ? "border-danger" : "border-border focus:border-primary"
+        } rounded-md px-3 py-2.5 text-[14px] bg-white placeholder:text-muted focus:outline-none focus:ring-0 transition resize-none min-h-10 disabled:opacity-40 disabled:cursor-not-allowed ${className}`}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -46,13 +44,9 @@ export default function Textarea({
         style={{ minHeight: `${rows * 1.5}em` }}
       />
       {hint && !error && (
-        <div className="text-[11px] text-[var(--color-muted)] mt-1">{hint}</div>
+        <div className="text-[11px] text-muted mt-1">{hint}</div>
       )}
-      {error && (
-        <div className="text-[11px] text-[var(--color-danger)] mt-1">
-          {error}
-        </div>
-      )}
+      {error && <div className="text-[11px] text-danger mt-1">{error}</div>}
     </div>
   );
 }

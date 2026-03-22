@@ -1,4 +1,5 @@
 import React from "react";
+import { IconSearch } from "../icons";
 
 export interface InputProps {
   type?: "text" | "number" | "email" | "password" | "search";
@@ -32,7 +33,7 @@ export default function Input({
   return (
     <div className={fullWidth ? "w-full" : ""}>
       {label && (
-        <label className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+        <label className="block text-[13px] font-semibold text-ink mb-1.5">
           {label}
         </label>
       )}
@@ -41,16 +42,18 @@ export default function Input({
       >
         {prefix && (
           <span className="absolute left-3 flex items-center pointer-events-none">
-            {prefix}
+            {type === "search" && !prefix ? (
+              <IconSearch size={16} className="text-muted" />
+            ) : (
+              prefix
+            )}
           </span>
         )}
         <input
           type={type}
           className={`block w-full border-[1.5px] ${
-            error
-              ? "border-[var(--color-danger)]"
-              : "border-[var(--color-border)] focus:border-[var(--color-primary)]"
-          } rounded-[var(--radius-md)] px-3 py-2.5 text-[14px] bg-white placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-0 transition disabled:opacity-40 disabled:cursor-not-allowed ${
+            error ? "border-danger" : "border-border focus:border-primary"
+          } rounded-md px-3 py-2.5 text-[14px] bg-white placeholder:text-muted focus:outline-none focus:ring-0 transition disabled:opacity-40 disabled:cursor-not-allowed ${
             prefix ? "pl-9" : ""
           } ${suffix ? "pr-9" : ""} ${className}`}
           placeholder={placeholder}
@@ -63,13 +66,9 @@ export default function Input({
         )}
       </div>
       {hint && !error && (
-        <div className="text-[11px] text-[var(--color-muted)] mt-1">{hint}</div>
+        <div className="text-[11px] text-muted mt-1">{hint}</div>
       )}
-      {error && (
-        <div className="text-[11px] text-[var(--color-danger)] mt-1">
-          {error}
-        </div>
-      )}
+      {error && <div className="text-[11px] text-danger mt-1">{error}</div>}
     </div>
   );
 }

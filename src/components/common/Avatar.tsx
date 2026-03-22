@@ -1,4 +1,4 @@
-import React from "react";
+// Removed unused React import
 
 export interface AvatarProps {
   name: string;
@@ -32,7 +32,7 @@ export default function Avatar({
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <span
-        className={`inline-flex items-center justify-center ${sizeMap[size]} rounded-full font-semibold bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-hover)] text-white overflow-hidden`}
+        className={`inline-flex items-center justify-center ${sizeMap[size]} rounded-full font-semibold bg-linear-to-br from-primary to-primary-hover text-white overflow-hidden`}
       >
         {src ? (
           <img
@@ -46,12 +46,10 @@ export default function Avatar({
       </span>
       {role && (
         <span className="flex flex-col">
-          <span className="text-[13px] font-semibold text-[var(--color-ink)] leading-tight">
+          <span className="text-[13px] font-semibold text-ink leading-tight">
             {name}
           </span>
-          <span className="text-[11px] text-[var(--color-muted)] leading-tight">
-            {role}
-          </span>
+          <span className="text-[11px] text-muted leading-tight">{role}</span>
         </span>
       )}
     </div>

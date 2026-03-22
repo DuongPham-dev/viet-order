@@ -1,4 +1,4 @@
-import React from "react";
+// Removed unused React import
 
 export interface SpinnerProps {
   size?: "sm" | "md" | "lg";

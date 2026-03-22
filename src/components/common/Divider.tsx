@@ -25,13 +25,13 @@ export default function Divider({
   if (orientation === "vertical") {
     return (
       <div
-        className={`h-full w-px bg-[var(--color-border)] ${spacingMapV[spacing]} ${className}`}
+        className={`h-full w-px bg-border ${spacingMapV[spacing]} ${className}`}
       />
     );
   }
   return (
     <div
-      className={`w-full h-px bg-[var(--color-border)] ${spacingMap[spacing]} ${className}`}
+      className={`w-full h-px bg-border ${spacingMap[spacing]} ${className}`}
     />
   );
 }

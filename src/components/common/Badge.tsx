@@ -31,7 +31,7 @@ export default function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-block rounded-[var(--radius-sm)] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-block rounded-sm ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
     >
       {children}
     </span>
