@@ -6,10 +6,7 @@ type TableCardProps = {
   tableNumber: number;
   status: TableStatus;
   selected?: boolean;
-  onSelect: () => void;
-  onView: () => void;
-  onDownload: () => void;
-  onPrint: () => void;
+  onSelect: (tableId: string) => void;
 };
 
 // Static — does not depend on props or runtime values
@@ -21,55 +18,34 @@ const DEFAULT_CLASS =
   "border-[var(--color-border)] hover:border-[var(--color-primary)]";
 
 export default function TableCard({
+  tableId,
   tableNumber,
   status,
   selected = false,
   onSelect,
-  onView,
-  onDownload,
-  onPrint,
 }: TableCardProps) {
   return (
     <div
-      onClick={onSelect}
+      onClick={() => onSelect(tableId)}
       className={`${BASE_CLASS} ${selected ? SELECTED_CLASS : DEFAULT_CLASS}`}
     >
       {/* QR placeholder */}
-      <div className="w-16 h-16 rounded-[var(--radius-md)] bg-[var(--color-bg)] flex items-center justify-center">
-        <IconQR size={32} className="text-[var(--color-muted)]" />
+      <div className="w-16 h-16 rounded-md bg-bg flex items-center justify-center">
+        <IconQR size={32} className="text-muted" />
       </div>
 
       {/* Table number */}
-      <span className="text-[20px] font-bold text-[var(--color-ink)]">
-        Bàn {tableNumber}
-      </span>
+      <span className="text-h1 font-bold text-ink">Bàn {tableNumber}</span>
 
       {/* Status badge */}
       <TableStatusBadge status={status} />
 
       {/* Actions */}
-      <div
-        className="flex items-center justify-center gap-4 border-t border-[var(--color-border)] pt-3 w-full mt-1"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onView}
-          className="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
-        >
-          <IconEye size={16} />
-        </button>
-        <button
-          onClick={onDownload}
-          className="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
-        >
-          <IconDownload size={16} />
-        </button>
-        <button
-          onClick={onPrint}
-          className="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
-        >
-          <IconPrint size={16} />
-        </button>
+      {/* Actions — visual only, no click handlers */}
+      <div className="flex items-center justify-center gap-4 border-t border-border pt-3 w-full mt-1">
+        <IconEye size={16} className="text-muted" />
+        <IconDownload size={16} className="text-muted" />
+        <IconPrint size={16} className="text-muted" />
       </div>
     </div>
   );

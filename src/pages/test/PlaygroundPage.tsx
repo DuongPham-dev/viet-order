@@ -1,0 +1,69 @@
+import { useState } from "react";
+import TableCard from "@/components/table/TableCard";
+import { TABLE_MOCKS } from "@/mocks/tableMocks";
+
+// Section wrapper
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="border-b pb-8 mb-8">
+      <h2 className="text-[16px] font-semibold mb-4">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default function PlaygroundPage() {
+  // TableCard section state
+  const [selectedId, setSelectedId] = useState<string | null>(
+    TABLE_MOCKS[0]?.tableId ?? null,
+  );
+
+  return (
+    <div className="min-h-screen bg-[var(--color-bg)] p-8">
+      <div className="max-w-5xl mx-auto">
+        {/* Page header */}
+        <div className="mb-8">
+          <h1 className="text-[22px] font-bold inline-block">
+            Component Playground
+          </h1>
+          <span className="ml-2 bg-yellow-100 text-yellow-800 text-[11px] px-2 py-0.5 rounded align-middle">
+            Not for production
+          </span>
+          <div className="text-[12px] text-[var(--color-muted)]">
+            Development only
+          </div>
+        </div>
+
+        {/* TableCard section */}
+        <Section title="── TableCard ──">
+          <div className="grid grid-cols-4 gap-4">
+            {TABLE_MOCKS.map((table) => (
+              <TableCard
+                key={table.tableId}
+                tableId={table.tableId}
+                tableNumber={table.tableNumber}
+                status={table.status}
+                selected={selectedId === table.tableId}
+                onSelect={setSelectedId}
+              />
+            ))}
+          </div>
+          <div className="mt-3 text-[13px] text-[var(--color-muted)]">
+            Selected:{" "}
+            {selectedId
+              ? `Bàn ${TABLE_MOCKS.find((t) => t.tableId === selectedId)?.tableNumber}`
+              : "none"}
+          </div>
+        </Section>
+
+        {/* Add more sections for other components here */}
+      </div>
+    </div>
+  );
+}

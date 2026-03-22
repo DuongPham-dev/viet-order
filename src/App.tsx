@@ -1,8 +1,8 @@
 import "./App.css";
-import Test from "./Test";
+import PlaygroundPage from "./pages/test/PlaygroundPage";
 
 function App() {
-  return <Test />;
+  return <PlaygroundPage />;
 }
 
 export default App;
