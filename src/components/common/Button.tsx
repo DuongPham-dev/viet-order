@@ -45,7 +45,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-md transition-all duration-150 select-none whitespace-nowrap ${
+      className={`cursor-pointer inline-flex items-center justify-center gap-2 rounded-md transition-all duration-150 select-none whitespace-nowrap ${
         variantClasses[variant]
       } ${sizeClasses[size]}${fullWidth && size !== "icon" ? " w-full" : ""}${
         isDisabled ? " opacity-40 cursor-not-allowed pointer-events-none" : ""

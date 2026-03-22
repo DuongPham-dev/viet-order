@@ -1,6 +1,6 @@
 import type { IconProps } from "./types";
 
-export default function IconChevronDown({
+export function IconChevronDown({
   size = 20,
   color = "currentColor",
   className,

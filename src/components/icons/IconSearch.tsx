@@ -1,6 +1,6 @@
 import type { IconProps } from "./types";
 
-export default function IconSearch({
+export function IconSearch({
   size = 20,
   color = "currentColor",
   className,

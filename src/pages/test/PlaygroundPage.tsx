@@ -1,6 +1,8 @@
 import { useState } from "react";
 import TableCard from "@/components/table/TableCard";
+import TableDetail from "@/components/table/TableDetail";
 import { TABLE_MOCKS } from "@/mocks/tableMocks";
+import { TABLE_DETAIL_MOCK } from "@/mocks/tableDetailMocks";
 
 // Section wrapper
 function Section({
@@ -19,25 +21,22 @@ function Section({
 }
 
 export default function PlaygroundPage() {
-  // TableCard section state
   const [selectedId, setSelectedId] = useState<string | null>(
     TABLE_MOCKS[0]?.tableId ?? null,
   );
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] p-8">
+    <div className="min-h-screen bg-bg p-8">
       <div className="max-w-5xl mx-auto">
         {/* Page header */}
         <div className="mb-8">
-          <h1 className="text-[22px] font-bold inline-block">
+          <h1 className="text-page-title font-bold inline-block">
             Component Playground
           </h1>
           <span className="ml-2 bg-yellow-100 text-yellow-800 text-[11px] px-2 py-0.5 rounded align-middle">
             Not for production
           </span>
-          <div className="text-[12px] text-[var(--color-muted)]">
-            Development only
-          </div>
+          <div className="text-[12px] text-muted">Development only</div>
         </div>
 
         {/* TableCard section */}
@@ -54,11 +53,24 @@ export default function PlaygroundPage() {
               />
             ))}
           </div>
-          <div className="mt-3 text-[13px] text-[var(--color-muted)]">
+          <div className="mt-3 text-[13px] text-muted">
             Selected:{" "}
             {selectedId
               ? `Bàn ${TABLE_MOCKS.find((t) => t.tableId === selectedId)?.tableNumber}`
               : "none"}
+          </div>
+        </Section>
+
+        {/* TableDetail section */}
+        <Section title="TableDetail">
+          <div className="flex  border border-border rounded-(--radius-lg) overflow-hidden w-[320px]">
+            <TableDetail
+              {...TABLE_DETAIL_MOCK}
+              onDownload={() => console.log("download")}
+              onPrintBill={() => console.log("print bill")}
+              onReset={() => console.log("reset")}
+              onClose={() => console.log("close")}
+            />
           </div>
         </Section>
 
