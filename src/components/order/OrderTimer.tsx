@@ -1,9 +1,21 @@
-interface OrderTimerProps {
-  minutes: number;
-  status: "pending" | "preparing" | "done";
-}
+import { Badge } from "@/components/common";
+import { getTimerConfig, type TimerConfig, TimerVariant } from "@/utils/date";
 
-export default function OrderTimer(props: OrderTimerProps) {
-  // ...render logic here
-  return <div>OrderTimer</div>;
+import { OrderStatus } from "./OrderCard";
+
+type OrderTimerProps = {
+  minutes: number;
+  status: OrderStatus;
+};
+
+const DONE_CONFIG: TimerConfig = {
+  label: () => "Hoàn tất",
+  variant: TimerVariant.Success,
+};
+
+export default function OrderTimer({ minutes, status }: OrderTimerProps) {
+  const config =
+    status === OrderStatus.Done ? DONE_CONFIG : getTimerConfig(minutes);
+
+  return <Badge variant={config.variant}>{config.label(minutes)}</Badge>;
 }

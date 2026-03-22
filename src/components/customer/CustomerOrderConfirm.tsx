@@ -1,3 +1,7 @@
+export enum PaymentMethod {
+  Counter = "counter",
+  Transfer = "transfer",
+}
 interface CustomerOrderConfirmProps {
   tableNumber: number;
   items: { name: string; quantity: number; price: number }[];

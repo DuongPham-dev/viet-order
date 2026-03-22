@@ -3,6 +3,8 @@ import TableCard from "@/components/table/TableCard";
 import TableDetail from "@/components/table/TableDetail";
 import { TABLE_MOCKS } from "@/mocks/tableMocks";
 import { TABLE_DETAIL_MOCK } from "@/mocks/tableDetailMocks";
+import OrderCard from "@/components/order/OrderCard";
+import { ORDER_MOCKS } from "@/mocks/orderMocks";
 
 // Section wrapper
 function Section({
@@ -71,6 +73,20 @@ export default function PlaygroundPage() {
               onReset={() => console.log("reset")}
               onClose={() => console.log("close")}
             />
+          </div>
+        </Section>
+
+        {/* OrderCard section */}
+        <Section title="OrderCard">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
+            {ORDER_MOCKS.map((order) => (
+              <OrderCard
+                key={order.orderId}
+                {...order}
+                onConfirm={() => console.log("confirm", order.orderId)}
+                onReady={() => console.log("ready", order.orderId)}
+              />
+            ))}
           </div>
         </Section>
 

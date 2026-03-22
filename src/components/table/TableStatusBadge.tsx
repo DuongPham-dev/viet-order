@@ -1,4 +1,4 @@
-export const enum TableStatus {
+export enum TableStatus {
   Occupied = "occupied",
   Empty = "empty",
   Reserved = "reserved",
